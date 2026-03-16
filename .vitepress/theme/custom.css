@@ -1,0 +1,110 @@
+/* Custom styles for Netis NC21 Docs */
+
+/* Hero images on documentation pages */
+.hero-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 2rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Screenshot images */
+.screenshot {
+  max-width: 800px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Dark mode adjustments */
+.dark .screenshot {
+  border-color: #444;
+}
+
+/* Inline icons */
+.inline-icon {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+/* Image captions */
+.image-caption {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #666;
+  margin-top: -1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dark .image-caption {
+  color: #888;
+}
+
+/* Code block improvements */
+.vp-code-group {
+  margin: 1.5rem 0;
+}
+
+/* Table improvements */
+table {
+  font-size: 0.875rem;
+}
+
+table code {
+  font-size: 0.8em;
+  background-color: rgba(125, 125, 125, 0.1);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+}
+
+/* Sidebar improvements */
+.VPSidebarItem .text {
+  font-size: 0.9rem;
+}
+
+/* Home page feature cards */
+.VPFeature {
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+.VPFeature:hover {
+  transform: translateY(-2px);
+}
+
+/* Hero section */
+.VPHero {
+  padding: 4rem 0;
+}
+
+.VPHero .name {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.VPHero .tagline {
+  font-size: 1.25rem;
+  color: var(--vp-c-text-2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-image,
+  .screenshot {
+    max-width: 100%;
+  }
+  
+  .VPHero .name {
+    font-size: 2rem;
+  }
+  
+  .VPHero .tagline {
+    font-size: 1rem;
+  }
+}

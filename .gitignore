@@ -1,0 +1,17 @@
+# VitePress cache and build
+.vitepress/cache/
+.vitepress/dist/
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+pnpm-debug.log
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
