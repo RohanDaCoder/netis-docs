@@ -4,11 +4,11 @@
 
 Three endpoints handle file uploads using multipart/form-data:
 
-| Endpoint | Method | Purpose | File Type |
-|----------|--------|---------|-----------|
-| `/cgi-bin/upload_fw.cgi` | POST | Firmware upgrade | `.bin` |
-| `/cgi-bin/upload_config.cgi` | POST | Config restore | `.dat` |
-| `/cgi-bin/upload_ovpn.cgi` | POST | OpenVPN config | `.ovpn` |
+| Endpoint                     | Method | Purpose          | File Type |
+| ---------------------------- | ------ | ---------------- | --------- |
+| `/cgi-bin/upload_fw.cgi`     | POST   | Firmware upgrade | `.bin`    |
+| `/cgi-bin/upload_config.cgi` | POST   | Config restore   | `.dat`    |
+| `/cgi-bin/upload_ovpn.cgi`   | POST   | OpenVPN config   | `.ovpn`   |
 
 ![Upgrade](/images/upgrade.png){.hero-image}
 
@@ -32,29 +32,29 @@ Three endpoints handle file uploads using multipart/form-data:
 
 ### Request Schema
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `fw_file` | file | Yes | Firmware binary file (`.bin`) |
+| Field     | Type | Required | Description                   |
+| --------- | ---- | -------- | ----------------------------- |
+| `fw_file` | file | Yes      | Firmware binary file (`.bin`) |
 
 ### Request Example
 
 ```javascript
 // Using jQuery Form Plugin
-$('#firmwareForm').ajaxSubmit({
-    url: "/cgi-bin/upload_fw.cgi",
-    type: "POST",
-    dataType: "text",
-    success: function(data) {
-        if (data === "SUCCESS") {
-            show_message("Firmware upload successful");
-            // Firmware will be flashed, device will reboot
-        } else {
-            show_message("Upload failed: " + data);
-        }
-    },
-    error: function(xhr, status, error) {
-        show_message("Upload error: " + error);
+$("#firmwareForm").ajaxSubmit({
+  url: "/cgi-bin/upload_fw.cgi",
+  type: "POST",
+  dataType: "text",
+  success: function (data) {
+    if (data === "SUCCESS") {
+      show_message("Firmware upload successful");
+      // Firmware will be flashed, device will reboot
+    } else {
+      show_message("Upload failed: " + data);
     }
+  },
+  error: function (xhr, status, error) {
+    show_message("Upload error: " + error);
+  },
 });
 ```
 
@@ -62,8 +62,8 @@ $('#firmwareForm').ajaxSubmit({
 
 ```html
 <form id="firmwareForm" enctype="multipart/form-data">
-    <input type="file" name="fw_file" accept=".bin" />
-    <button type="submit">Upload Firmware</button>
+  <input type="file" name="fw_file" accept=".bin" />
+  <button type="submit">Upload Firmware</button>
 </form>
 ```
 
@@ -86,34 +86,34 @@ Content-Type: application/octet-stream
 
 ### Response Schema
 
-| Response | Meaning |
-|----------|---------|
-| `SUCCESS` | Upload successful, flashing will begin |
-| `ERROR` | Upload failed (invalid file, wrong format) |
+| Response  | Meaning                                    |
+| --------- | ------------------------------------------ |
+| `SUCCESS` | Upload successful, flashing will begin     |
+| `ERROR`   | Upload failed (invalid file, wrong format) |
 
 ### Response Handling
 
 ```javascript
 function uploadFirmware(fileInput) {
-    $(fileInput.form).ajaxSubmit({
-        url: "/cgi-bin/upload_fw.cgi",
-        type: "POST",
-        dataType: "text",
-        success: function(data) {
-            if (data === "SUCCESS") {
-                show_message("Firmware upgrade started. Device will reboot.");
-                // Wait for reboot
-                setTimeout(function() {
-                    window.location.href = "login.html";
-                }, 60000);
-            } else {
-                show_message("Upgrade failed: " + data);
-            }
-        },
-        error: function(xhr) {
-            show_message("Upload error");
-        }
-    });
+  $(fileInput.form).ajaxSubmit({
+    url: "/cgi-bin/upload_fw.cgi",
+    type: "POST",
+    dataType: "text",
+    success: function (data) {
+      if (data === "SUCCESS") {
+        show_message("Firmware upgrade started. Device will reboot.");
+        // Wait for reboot
+        setTimeout(function () {
+          window.location.href = "login.html";
+        }, 60000);
+      } else {
+        show_message("Upgrade failed: " + data);
+      }
+    },
+    error: function (xhr) {
+      show_message("Upload error");
+    },
+  });
 }
 ```
 
@@ -125,19 +125,19 @@ Client-side validation before upload:
 
 ```javascript
 function validateFirmwareFile(file) {
-    // Check file extension
-    if (!file.name.endsWith('.bin')) {
-        show_message("Please select a .bin firmware file");
-        return false;
-    }
-    
-    // Check file size (example: max 32MB)
-    if (file.size > 32 * 1024 * 1024) {
-        show_message("Firmware file too large");
-        return false;
-    }
-    
-    return true;
+  // Check file extension
+  if (!file.name.endsWith(".bin")) {
+    show_message("Please select a .bin firmware file");
+    return false;
+  }
+
+  // Check file size (example: max 32MB)
+  if (file.size > 32 * 1024 * 1024) {
+    show_message("Firmware file too large");
+    return false;
+  }
+
+  return true;
 }
 ```
 
@@ -161,27 +161,27 @@ function validateFirmwareFile(file) {
 
 ### Request Schema
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `config_file` | file | Yes | Configuration file (`.dat`) |
+| Field         | Type | Required | Description                 |
+| ------------- | ---- | -------- | --------------------------- |
+| `config_file` | file | Yes      | Configuration file (`.dat`) |
 
 ### Request Example
 
 ```javascript
-$('#configForm').ajaxSubmit({
-    url: "/cgi-bin/upload_config.cgi",
-    type: "POST",
-    dataType: "text",
-    success: function(data) {
-        if (data === "0") {
-            show_message("Configuration restored. Rebooting...");
-            setTimeout(function() {
-                window.location.href = "index.html";
-            }, 30000);
-        } else {
-            show_message("Restore failed (code: " + data + ")");
-        }
+$("#configForm").ajaxSubmit({
+  url: "/cgi-bin/upload_config.cgi",
+  type: "POST",
+  dataType: "text",
+  success: function (data) {
+    if (data === "0") {
+      show_message("Configuration restored. Rebooting...");
+      setTimeout(function () {
+        window.location.href = "index.html";
+      }, 30000);
+    } else {
+      show_message("Restore failed (code: " + data + ")");
     }
+  },
 });
 ```
 
@@ -189,8 +189,8 @@ $('#configForm').ajaxSubmit({
 
 ```html
 <form id="configForm" enctype="multipart/form-data">
-    <input type="file" name="config_file" accept=".dat" />
-    <button type="submit">Restore Configuration</button>
+  <input type="file" name="config_file" accept=".dat" />
+  <button type="submit">Restore Configuration</button>
 </form>
 ```
 
@@ -198,34 +198,34 @@ $('#configForm').ajaxSubmit({
 
 ### Response Schema
 
-| Response | Meaning |
-|----------|---------|
-| `0` | Restore successful, device will reboot |
-| `1` | Restore failed (invalid file, corrupted) |
+| Response | Meaning                                  |
+| -------- | ---------------------------------------- |
+| `0`      | Restore successful, device will reboot   |
+| `1`      | Restore failed (invalid file, corrupted) |
 
 ### Response Handling
 
 ```javascript
 function restoreConfiguration(fileInput) {
-    $(fileInput.form).ajaxSubmit({
-        url: "/cgi-bin/upload_config.cgi",
-        type: "POST",
-        dataType: "text",
-        success: function(data) {
-            if (data === "0") {
-                show_message("Configuration restored successfully");
-                // Device will reboot
-                setTimeout(function() {
-                    window.location.href = "login.html";
-                }, 30000);
-            } else {
-                show_message("Restore failed. Please use a valid .dat file.");
-            }
-        },
-        error: function() {
-            show_message("Upload failed");
-        }
-    });
+  $(fileInput.form).ajaxSubmit({
+    url: "/cgi-bin/upload_config.cgi",
+    type: "POST",
+    dataType: "text",
+    success: function (data) {
+      if (data === "0") {
+        show_message("Configuration restored successfully");
+        // Device will reboot
+        setTimeout(function () {
+          window.location.href = "login.html";
+        }, 30000);
+      } else {
+        show_message("Restore failed. Please use a valid .dat file.");
+      }
+    },
+    error: function () {
+      show_message("Upload failed");
+    },
+  });
 }
 ```
 
@@ -249,26 +249,26 @@ function restoreConfiguration(fileInput) {
 
 ### Request Schema
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `ovpn_file` | file | Yes | OpenVPN config file (`.ovpn`) |
+| Field       | Type | Required | Description                   |
+| ----------- | ---- | -------- | ----------------------------- |
+| `ovpn_file` | file | Yes      | OpenVPN config file (`.ovpn`) |
 
 ### Request Example
 
 ```javascript
-$('#ovpnForm').ajaxSubmit({
-    url: "/cgi-bin/upload_ovpn.cgi",
-    type: "POST",
-    dataType: "text",
-    success: function(data) {
-        if (data === "SUCCESS") {
-            show_message("OpenVPN config uploaded");
-            // Refresh config display
-            loadOpenVPNConfig();
-        } else {
-            show_message("Upload failed: " + data);
-        }
+$("#ovpnForm").ajaxSubmit({
+  url: "/cgi-bin/upload_ovpn.cgi",
+  type: "POST",
+  dataType: "text",
+  success: function (data) {
+    if (data === "SUCCESS") {
+      show_message("OpenVPN config uploaded");
+      // Refresh config display
+      loadOpenVPNConfig();
+    } else {
+      show_message("Upload failed: " + data);
     }
+  },
 });
 ```
 
@@ -276,8 +276,8 @@ $('#ovpnForm').ajaxSubmit({
 
 ```html
 <form id="ovpnForm" enctype="multipart/form-data">
-    <input type="file" name="ovpn_file" accept=".ovpn" />
-    <button type="submit">Import OpenVPN Config</button>
+  <input type="file" name="ovpn_file" accept=".ovpn" />
+  <button type="submit">Import OpenVPN Config</button>
 </form>
 ```
 
@@ -285,32 +285,32 @@ $('#ovpnForm').ajaxSubmit({
 
 ### Response Schema
 
-| Response | Meaning |
-|----------|---------|
-| `SUCCESS` | Config uploaded and parsed successfully |
-| `ERROR` | Upload failed (invalid format, parse error) |
+| Response  | Meaning                                     |
+| --------- | ------------------------------------------- |
+| `SUCCESS` | Config uploaded and parsed successfully     |
+| `ERROR`   | Upload failed (invalid format, parse error) |
 
 ### Response Handling
 
 ```javascript
 function uploadOpenVPNConfig(fileInput) {
-    $(fileInput.form).ajaxSubmit({
-        url: "/cgi-bin/upload_ovpn.cgi",
-        type: "POST",
-        dataType: "text",
-        success: function(data) {
-            if (data === "SUCCESS") {
-                show_message("OpenVPN configuration imported");
-                // Reload the configuration page
-                location.reload();
-            } else {
-                show_message("Failed to import configuration");
-            }
-        },
-        error: function() {
-            show_message("Upload error");
-        }
-    });
+  $(fileInput.form).ajaxSubmit({
+    url: "/cgi-bin/upload_ovpn.cgi",
+    type: "POST",
+    dataType: "text",
+    success: function (data) {
+      if (data === "SUCCESS") {
+        show_message("OpenVPN configuration imported");
+        // Reload the configuration page
+        location.reload();
+      } else {
+        show_message("Failed to import configuration");
+      }
+    },
+    error: function () {
+      show_message("Upload error");
+    },
+  });
 }
 ```
 
@@ -323,27 +323,27 @@ function uploadOpenVPNConfig(fileInput) {
 ```javascript
 // Using XMLHttpRequest for progress
 function uploadWithProgress(file, url) {
-    var xhr = new XMLHttpRequest();
-    var formData = new FormData();
-    formData.append('file', file);
-    
-    xhr.upload.addEventListener('progress', function(e) {
-        if (e.lengthComputable) {
-            var percent = (e.loaded / e.total) * 100;
-            updateProgressBar(percent);
-        }
-    });
-    
-    xhr.addEventListener('load', function(e) {
-        handleResponse(xhr.responseText);
-    });
-    
-    xhr.addEventListener('error', function() {
-        show_message("Upload failed");
-    });
-    
-    xhr.open('POST', url);
-    xhr.send(formData);
+  var xhr = new XMLHttpRequest();
+  var formData = new FormData();
+  formData.append("file", file);
+
+  xhr.upload.addEventListener("progress", function (e) {
+    if (e.lengthComputable) {
+      var percent = (e.loaded / e.total) * 100;
+      updateProgressBar(percent);
+    }
+  });
+
+  xhr.addEventListener("load", function (e) {
+    handleResponse(xhr.responseText);
+  });
+
+  xhr.addEventListener("error", function () {
+    show_message("Upload failed");
+  });
+
+  xhr.open("POST", url);
+  xhr.send(formData);
 }
 ```
 
@@ -351,24 +351,24 @@ function uploadWithProgress(file, url) {
 
 ```javascript
 function validateFile(file, allowedExtensions, maxSize) {
-    // Check extension
-    var ext = file.name.split('.').pop().toLowerCase();
-    if (allowedExtensions.indexOf(ext) === -1) {
-        return {
-            valid: false,
-            message: "Invalid file type. Allowed: " + allowedExtensions.join(', ')
-        };
-    }
-    
-    // Check size
-    if (file.size > maxSize) {
-        return {
-            valid: false,
-            message: "File too large. Max size: " + (maxSize / 1024 / 1024) + "MB"
-        };
-    }
-    
-    return { valid: true };
+  // Check extension
+  var ext = file.name.split(".").pop().toLowerCase();
+  if (allowedExtensions.indexOf(ext) === -1) {
+    return {
+      valid: false,
+      message: "Invalid file type. Allowed: " + allowedExtensions.join(", "),
+    };
+  }
+
+  // Check size
+  if (file.size > maxSize) {
+    return {
+      valid: false,
+      message: "File too large. Max size: " + maxSize / 1024 / 1024 + "MB",
+    };
+  }
+
+  return { valid: true };
 }
 ```
 
@@ -378,13 +378,13 @@ function validateFile(file, allowedExtensions, maxSize) {
 
 ### Vulnerabilities
 
-| Issue | Severity | Description |
-|-------|----------|-------------|
-| No File Content Validation | **HIGH** | Server may not validate file contents |
-| No File Size Limits | **MEDIUM** | Potential DoS via large files |
-| No Authentication Check | **MEDIUM** | Depends on session validation |
-| No CSRF Protection | **MEDIUM** | No CSRF tokens |
-| Firmware Signing | **CRITICAL** | Unsigned firmware can be uploaded |
+| Issue                      | Severity     | Description                           |
+| -------------------------- | ------------ | ------------------------------------- |
+| No File Content Validation | **HIGH**     | Server may not validate file contents |
+| No File Size Limits        | **MEDIUM**   | Potential DoS via large files         |
+| No Authentication Check    | **MEDIUM**   | Depends on session validation         |
+| No CSRF Protection         | **MEDIUM**   | No CSRF tokens                        |
+| Firmware Signing           | **CRITICAL** | Unsigned firmware can be uploaded     |
 
 ### Recommendations
 
@@ -438,14 +438,14 @@ function validateFile(file, allowedExtensions, maxSize) {
 ```javascript
 // Line 123 - Firmware upload
 $("#updatefileForm").ajaxSubmit({
-    url: "/cgi-bin/upload_fw.cgi",
-    type: "POST",
-    dataType: "text",
-    success: function(data) {
-        if (data == "SUCCESS") {
-            show_message("Upgrading...");
-        }
+  url: "/cgi-bin/upload_fw.cgi",
+  type: "POST",
+  dataType: "text",
+  success: function (data) {
+    if (data == "SUCCESS") {
+      show_message("Upgrading...");
     }
+  },
 });
 ```
 
@@ -454,14 +454,14 @@ $("#updatefileForm").ajaxSubmit({
 ```javascript
 // Line 47 - Config restore
 $("#restorefileForm").ajaxSubmit({
-    url: "/cgi-bin/upload_config.cgi",
-    type: "POST",
-    dataType: "text",
-    success: function(data) {
-        if (data == "0") {
-            show_message("Restoring...");
-        }
+  url: "/cgi-bin/upload_config.cgi",
+  type: "POST",
+  dataType: "text",
+  success: function (data) {
+    if (data == "0") {
+      show_message("Restoring...");
     }
+  },
 });
 ```
 
@@ -470,13 +470,13 @@ $("#restorefileForm").ajaxSubmit({
 ```javascript
 // Line 161 - OpenVPN config upload
 $("#ovpnfileForm").ajaxSubmit({
-    url: "/cgi-bin/upload_ovpn.cgi",
-    type: "POST",
-    dataType: "text",
-    success: function(data) {
-        if (data == "SUCCESS") {
-            show_message("Imported");
-        }
+  url: "/cgi-bin/upload_ovpn.cgi",
+  type: "POST",
+  dataType: "text",
+  success: function (data) {
+    if (data == "SUCCESS") {
+      show_message("Imported");
     }
+  },
 });
 ```

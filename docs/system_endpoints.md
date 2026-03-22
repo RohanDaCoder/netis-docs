@@ -4,10 +4,10 @@
 
 Two endpoints handle system-level operations:
 
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/cgi-bin/update.cgi` | POST | Firmware update check/download |
-| `/cgi-bin/result.cgi` | POST | Async operation polling |
+| Endpoint              | Method | Purpose                        |
+| --------------------- | ------ | ------------------------------ |
+| `/cgi-bin/update.cgi` | POST   | Firmware update check/download |
+| `/cgi-bin/result.cgi` | POST   | Async operation polling        |
 
 ![Schedule Setting](/images/schedule_setting.png){.hero-image}
 
@@ -31,10 +31,10 @@ Two endpoints handle system-level operations:
 
 ### Request Schema
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `update_act` | integer | Yes | Action: `0` = check, `1` = download |
-| `wl_link` | integer | Yes | Wireless link index, typically `0` |
+| Parameter    | Type    | Required | Description                         |
+| ------------ | ------- | -------- | ----------------------------------- |
+| `update_act` | integer | Yes      | Action: `0` = check, `1` = download |
+| `wl_link`    | integer | Yes      | Wireless link index, typically `0`  |
 
 ### Request Example
 
@@ -42,13 +42,13 @@ Two endpoints handle system-level operations:
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/update.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        update_act: 0,
-        wl_link: 0
-    }
+  url: "/cgi-bin/update.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    update_act: 0,
+    wl_link: 0,
+  },
 });
 ```
 
@@ -56,13 +56,13 @@ $.ajax({
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/update.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        update_act: 1,
-        wl_link: 0
-    }
+  url: "/cgi-bin/update.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    update_act: 1,
+    wl_link: 0,
+  },
 });
 ```
 
@@ -70,83 +70,83 @@ $.ajax({
 
 ### Response Schema
 
-| Response | Meaning | Action |
-|----------|---------|--------|
-| `ok` | Update complete | Reboot device |
-| `busy` | System busy | Retry later |
-| `latest` | Already latest version | No action needed |
-| `download_success` | Downloaded, will install | Wait for install |
-| `error_notexist` | No update found | No action |
-| `error_version` | Version error | Check current version |
-| `error_nointernet` | No internet connection | Check WAN |
-| `error_timeout` | Server timeout | Retry later |
-| `error_unknow` | Unknown error | Retry later |
+| Response           | Meaning                  | Action                |
+| ------------------ | ------------------------ | --------------------- |
+| `ok`               | Update complete          | Reboot device         |
+| `busy`             | System busy              | Retry later           |
+| `latest`           | Already latest version   | No action needed      |
+| `download_success` | Downloaded, will install | Wait for install      |
+| `error_notexist`   | No update found          | No action             |
+| `error_version`    | Version error            | Check current version |
+| `error_nointernet` | No internet connection   | Check WAN             |
+| `error_timeout`    | Server timeout           | Retry later           |
+| `error_unknow`     | Unknown error            | Retry later           |
 
 ### Response Handling
 
 ```javascript
 function checkForUpdate() {
-    $.ajax({
-        url: "/cgi-bin/update.cgi",
-        method: "POST",
-        dataType: "text",
-        data: {
-            update_act: 0,
-            wl_link: 0
-        }
-    }).done(function(data) {
-        switch(data) {
-            case "latest":
-                show_message("Already using latest version");
-                break;
-            case "error_notexist":
-                show_message("No update available");
-                break;
-            case "error_nointernet":
-                show_message("No internet connection");
-                break;
-            case "error_timeout":
-                show_message("Update server timeout");
-                break;
-            default:
-                // Update available
-                show_message("New version available");
-                enableDownloadButton();
-        }
-    });
+  $.ajax({
+    url: "/cgi-bin/update.cgi",
+    method: "POST",
+    dataType: "text",
+    data: {
+      update_act: 0,
+      wl_link: 0,
+    },
+  }).done(function (data) {
+    switch (data) {
+      case "latest":
+        show_message("Already using latest version");
+        break;
+      case "error_notexist":
+        show_message("No update available");
+        break;
+      case "error_nointernet":
+        show_message("No internet connection");
+        break;
+      case "error_timeout":
+        show_message("Update server timeout");
+        break;
+      default:
+        // Update available
+        show_message("New version available");
+        enableDownloadButton();
+    }
+  });
 }
 
 function downloadUpdate() {
-    $.ajax({
-        url: "/cgi-bin/update.cgi",
-        method: "POST",
-        dataType: "text",
-        data: {
-            update_act: 1,
-            wl_link: 0
-        }
-    }).done(function(data) {
-        switch(data) {
-            case "download_success":
-                show_message("Download complete, installing...");
-                // Wait for installation
-                setTimeout(function() {
-                    window.location.href = "login.html";
-                }, 120000);
-                break;
-            case "ok":
-                show_message("Update complete, rebooting...");
-                setTimeout(function() {
-                    window.location.href = "login.html";
-                }, 60000);
-                break;
-            case "busy":
-                show_message("System busy, try again later");
-                break;
-            default:
-                show_message("Update failed: " + data);
-        }
-    });
+  $.ajax({
+    url: "/cgi-bin/update.cgi",
+    method: "POST",
+    dataType: "text",
+    data: {
+      update_act: 1,
+      wl_link: 0,
+    },
+  }).done(function (data) {
+    switch (data) {
+      case "download_success":
+        show_message("Download complete, installing...");
+        // Wait for installation
+        setTimeout(function () {
+          window.location.href = "login.html";
+        }, 120000);
+        break;
+      case "ok":
+        show_message("Update complete, rebooting...");
+        setTimeout(function () {
+          window.location.href = "login.html";
+        }, 60000);
+        break;
+      case "busy":
+        show_message("System busy, try again later");
+        break;
+      default:
+        show_message("Update failed: " + data);
+    }
+  });
 }
 ```
 
@@ -208,17 +208,17 @@ Save auto-update configuration via `skk_set.cgi`:
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/skk_set.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        mode_name: "skk_set",
-        wl_link: "0",
-        app: "update",
-        update_set: "update_set",
-        auto_update: "1",  // Enable auto-check
-        update_interval: "7"  // Check every 7 days
-    }
+  url: "/cgi-bin/skk_set.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    mode_name: "skk_set",
+    wl_link: "0",
+    app: "update",
+    update_set: "update_set",
+    auto_update: "1", // Enable auto-check
+    update_interval: "7", // Check every 7 days
+  },
 });
 ```
 
@@ -248,9 +248,9 @@ No parameters required.
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/result.cgi",
-    method: "POST",
-    dataType: "text"
+  url: "/cgi-bin/result.cgi",
+  method: "POST",
+  dataType: "text",
 });
 ```
 
@@ -258,12 +258,12 @@ $.ajax({
 
 ### Response Schema
 
-| Response | Meaning | Action |
-|----------|---------|--------|
+| Response  | Meaning            | Action                     |
+| --------- | ------------------ | -------------------------- |
 | `SUCCESS` | Operation complete | Stop polling, show success |
-| `LOCK` | Still processing | Continue polling |
-| `SETTING` | Still processing | Continue polling |
-| `ERROR` | Operation failed | Stop polling, show error |
+| `LOCK`    | Still processing   | Continue polling           |
+| `SETTING` | Still processing   | Continue polling           |
+| `ERROR`   | Operation failed   | Stop polling, show error   |
 
 ---
 
@@ -271,38 +271,40 @@ $.ajax({
 
 ```javascript
 function pollForResult(successCallback, errorCallback) {
-    var count = 0;
-    var maxAttempts = 60;  // 60 seconds timeout
-    var pollInterval = 1000;  // 1 second
-    
-    var timer = setInterval(function() {
-        $.ajax({
-            url: "/cgi-bin/result.cgi",
-            method: "POST",
-            dataType: "text"
-        }).done(function(data) {
-            if (data === "SUCCESS") {
-                clearInterval(timer);
-                successCallback();
-            } else if (data === "ERROR" || data === "LOCK") {
-                clearInterval(timer);
-                errorCallback("Operation failed");
-            }
-            // Continue polling for "SETTING"
-            
-            count++;
-            if (count >= maxAttempts) {
-                clearInterval(timer);
-                errorCallback("Operation timeout");
-            }
-        }).fail(function() {
-            count++;
-            if (count >= maxAttempts) {
-                clearInterval(timer);
-                errorCallback("Connection error");
-            }
-        });
-    }, pollInterval);
+  var count = 0;
+  var maxAttempts = 60; // 60 seconds timeout
+  var pollInterval = 1000; // 1 second
+
+  var timer = setInterval(function () {
+    $.ajax({
+      url: "/cgi-bin/result.cgi",
+      method: "POST",
+      dataType: "text",
+    })
+      .done(function (data) {
+        if (data === "SUCCESS") {
+          clearInterval(timer);
+          successCallback();
+        } else if (data === "ERROR" || data === "LOCK") {
+          clearInterval(timer);
+          errorCallback("Operation failed");
+        }
+        // Continue polling for "SETTING"
+
+        count++;
+        if (count >= maxAttempts) {
+          clearInterval(timer);
+          errorCallback("Operation timeout");
+        }
+      })
+      .fail(function () {
+        count++;
+        if (count >= maxAttempts) {
+          clearInterval(timer);
+          errorCallback("Connection error");
+        }
+      });
+  }, pollInterval);
 }
 ```
 
@@ -314,30 +316,30 @@ The `result.cgi` endpoint is called after `skk_set.cgi` returns `SETTING`:
 
 ```javascript
 function submitConfiguration(params) {
-    $.ajax({
-        url: "/cgi-bin/skk_set.cgi",
-        method: "POST",
-        dataType: "text",
-        data: params
-    }).done(function(data) {
-        if (data === "SUCCESS") {
-            show_message("Configuration saved");
-        } else if (data === "SETTING") {
-            show_message("Applying changes, please wait...");
-            pollForResult(
-                function() {
-                    show_message("Configuration applied successfully");
-                },
-                function(error) {
-                    show_message(error);
-                }
-            );
-        } else if (data === "LOCK") {
-            show_message("System busy, try again later");
-        } else {
-            show_message("Failed to save configuration");
-        }
-    });
+  $.ajax({
+    url: "/cgi-bin/skk_set.cgi",
+    method: "POST",
+    dataType: "text",
+    data: params,
+  }).done(function (data) {
+    if (data === "SUCCESS") {
+      show_message("Configuration saved");
+    } else if (data === "SETTING") {
+      show_message("Applying changes, please wait...");
+      pollForResult(
+        function () {
+          show_message("Configuration applied successfully");
+        },
+        function (error) {
+          show_message(error);
+        },
+      );
+    } else if (data === "LOCK") {
+      show_message("System busy, try again later");
+    } else {
+      show_message("Failed to save configuration");
+    }
+  });
 }
 ```
 
@@ -345,15 +347,15 @@ function submitConfiguration(params) {
 
 ### Operations That Use Async Processing
 
-| Operation | App | Typical Duration |
-|-----------|-----|------------------|
-| Firmware update | `update` | 60-120 seconds |
-| RSA key generation | `ovpn` (ovpn_genrsa) | 10-30 seconds |
-| Bridge mode change | `bridge` | 30-60 seconds |
-| Factory reset | `default` | 30-60 seconds |
-| Config restore | `backup` | 30-60 seconds |
-| Reboot | `reboot` | 60-90 seconds |
-| WLAN mode change | `mode` | 10-30 seconds |
+| Operation          | App                  | Typical Duration |
+| ------------------ | -------------------- | ---------------- |
+| Firmware update    | `update`             | 60-120 seconds   |
+| RSA key generation | `ovpn` (ovpn_genrsa) | 10-30 seconds    |
+| Bridge mode change | `bridge`             | 30-60 seconds    |
+| Factory reset      | `default`            | 30-60 seconds    |
+| Config restore     | `backup`             | 30-60 seconds    |
+| Reboot             | `reboot`             | 60-90 seconds    |
+| WLAN mode change   | `mode`               | 10-30 seconds    |
 
 ---
 
@@ -361,21 +363,21 @@ function submitConfiguration(params) {
 
 ### update.cgi Errors
 
-| Error | Cause | Resolution |
-|-------|-------|------------|
-| `error_nointernet` | WAN not connected | Check internet connection |
-| `error_timeout` | Server not responding | Retry later |
-| `error_version` | Version mismatch | Check current firmware |
-| `error_notexist` | No update available | Already latest version |
-| `busy` | Another operation in progress | Wait and retry |
+| Error              | Cause                         | Resolution                |
+| ------------------ | ----------------------------- | ------------------------- |
+| `error_nointernet` | WAN not connected             | Check internet connection |
+| `error_timeout`    | Server not responding         | Retry later               |
+| `error_version`    | Version mismatch              | Check current firmware    |
+| `error_notexist`   | No update available           | Already latest version    |
+| `busy`             | Another operation in progress | Wait and retry            |
 
 ### result.cgi Errors
 
-| Error | Cause | Resolution |
-|-------|-------|------------|
-| Timeout (60s) | Operation took too long | Check device status |
-| `ERROR` response | Operation failed | Check logs |
-| Connection error | Device rebooted | Wait and refresh |
+| Error            | Cause                   | Resolution          |
+| ---------------- | ----------------------- | ------------------- |
+| Timeout (60s)    | Operation took too long | Check device status |
+| `ERROR` response | Operation failed        | Check logs          |
+| Connection error | Device rebooted         | Wait and refresh    |
 
 ---
 
@@ -386,14 +388,14 @@ function submitConfiguration(params) {
 ```javascript
 // Line 227 - Check/download update
 request({
-    url: "/cgi-bin/update.cgi",
-    dataType: 'text',
-    data: {
-        update_act: updateAction,  // 0=check, 1=download
-        wl_link: 0
-    }
-}).done(function(data){
-    handleUpdateResponse(data);
+  url: "/cgi-bin/update.cgi",
+  dataType: "text",
+  data: {
+    update_act: updateAction, // 0=check, 1=download
+    wl_link: 0,
+  },
+}).done(function (data) {
+  handleUpdateResponse(data);
 });
 ```
 
@@ -402,26 +404,26 @@ request({
 ```javascript
 // Line 2288 - Poll for result
 function request_result(successFun, errorFun) {
-    var count = 0;
-    var resultTimer = setInterval(function(){
-        request({
-            url: "/cgi-bin/result.cgi",
-            dataType: 'text'
-        }).done(function(data){
-            if(data == "SUCCESS"){
-                clearInterval(resultTimer);
-                successFun();
-            } else if(data == "LOCK" || data == "ERROR"){
-                clearInterval(resultTimer);
-                errorFun();
-            }
-            count++;
-            if(count >= 60){
-                clearInterval(resultTimer);
-                errorFun();
-            }
-        });
-    }, 1000);
+  var count = 0;
+  var resultTimer = setInterval(function () {
+    request({
+      url: "/cgi-bin/result.cgi",
+      dataType: "text",
+    }).done(function (data) {
+      if (data == "SUCCESS") {
+        clearInterval(resultTimer);
+        successFun();
+      } else if (data == "LOCK" || data == "ERROR") {
+        clearInterval(resultTimer);
+        errorFun();
+      }
+      count++;
+      if (count >= 60) {
+        clearInterval(resultTimer);
+        errorFun();
+      }
+    });
+  }, 1000);
 }
 ```
 

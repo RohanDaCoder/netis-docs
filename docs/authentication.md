@@ -4,10 +4,10 @@
 
 The web interface uses two CGI endpoints for session management:
 
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/cgi-bin/login.cgi` | POST | User authentication |
-| `/cgi-bin/login_exit.cgi` | POST | User logout |
+| Endpoint                  | Method | Purpose             |
+| ------------------------- | ------ | ------------------- |
+| `/cgi-bin/login.cgi`      | POST   | User authentication |
+| `/cgi-bin/login_exit.cgi` | POST   | User logout         |
 
 ![Login Background](/images/login_bg.png){.hero-image}
 
@@ -31,9 +31,9 @@ The web interface uses two CGI endpoints for session management:
 
 ### Request Schema
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `password` | string | Yes | Base64-encoded password |
+| Parameter  | Type   | Required | Description             |
+| ---------- | ------ | -------- | ----------------------- |
+| `password` | string | Yes      | Base64-encoded password |
 
 ### Request Example
 
@@ -42,12 +42,12 @@ The web interface uses two CGI endpoints for session management:
 var encodedPassword = btoa("admin");
 
 $.ajax({
-    url: "/cgi-bin/login.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        password: encodedPassword
-    }
+  url: "/cgi-bin/login.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    password: encodedPassword,
+  },
 });
 ```
 
@@ -66,10 +66,10 @@ password=YWRtaW4=
 
 ### Response Schema
 
-| Response | Meaning | Action |
-|----------|---------|--------|
+| Response  | Meaning          | Action                   |
+| --------- | ---------------- | ------------------------ |
 | `SUCCESS` | Login successful | Redirect to `index.html` |
-| `ERROR` | Login failed | Show error message |
+| `ERROR`   | Login failed     | Show error message       |
 
 ### Response Example
 
@@ -86,26 +86,28 @@ SUCCESS
 
 ```javascript
 function login(password) {
-    // Encode password in Base64
-    var encodedPassword = btoa(password);
-    
-    $.ajax({
-        url: "/cgi-bin/login.cgi",
-        method: "POST",
-        dataType: "text",
-        data: {
-            password: encodedPassword
-        }
-    }).done(function(data) {
-        if (data === "SUCCESS") {
-            // Login successful
-            window.location.href = "index.html";
-        } else {
-            // Login failed
-            show_message("Login failed. Please check your password.");
-        }
-    }).fail(function(xhr, status, error) {
-        show_message("Connection error: " + error);
+  // Encode password in Base64
+  var encodedPassword = btoa(password);
+
+  $.ajax({
+    url: "/cgi-bin/login.cgi",
+    method: "POST",
+    dataType: "text",
+    data: {
+      password: encodedPassword,
+    },
+  })
+    .done(function (data) {
+      if (data === "SUCCESS") {
+        // Login successful
+        window.location.href = "index.html";
+      } else {
+        // Login failed
+        show_message("Login failed. Please check your password.");
+      }
+    })
+    .fail(function (xhr, status, error) {
+      show_message("Connection error: " + error);
     });
 }
 ```
@@ -118,7 +120,7 @@ The password is encoded using Base64 before transmission:
 
 ```javascript
 // JavaScript
-var encoded = btoa("admin");  // Returns "YWRtaW4="
+var encoded = btoa("admin"); // Returns "YWRtaW4="
 
 // Note: This is encoding, NOT encryption
 // The password can be easily decoded
@@ -146,22 +148,22 @@ var encoded = btoa("admin");  // Returns "YWRtaW4="
 
 ### Request Schema
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `app` | string | Yes | Must be `"exit"` |
-| `wl_link` | integer | Yes | Wireless link index, typically `0` |
+| Parameter | Type    | Required | Description                        |
+| --------- | ------- | -------- | ---------------------------------- |
+| `app`     | string  | Yes      | Must be `"exit"`                   |
+| `wl_link` | integer | Yes      | Wireless link index, typically `0` |
 
 ### Request Example
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/login_exit.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        app: "exit",
-        wl_link: 0
-    }
+  url: "/cgi-bin/login_exit.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    app: "exit",
+    wl_link: 0,
+  },
 });
 ```
 
@@ -180,8 +182,8 @@ app=exit&wl_link=0
 
 ### Response Schema
 
-| Response | Meaning | Action |
-|----------|---------|--------|
+| Response  | Meaning           | Action                   |
+| --------- | ----------------- | ------------------------ |
 | `SUCCESS` | Logout successful | Redirect to `login.html` |
 
 ### Response Example
@@ -199,22 +201,24 @@ SUCCESS
 
 ```javascript
 function logout() {
-    $.ajax({
-        url: "/cgi-bin/login_exit.cgi",
-        method: "POST",
-        dataType: "text",
-        data: {
-            app: "exit",
-            wl_link: 0
-        }
-    }).done(function(data) {
-        if (data === "SUCCESS") {
-            // Logout successful
-            window.location.href = "login.html";
-        }
-    }).fail(function(xhr, status, error) {
-        // Even on error, redirect to login
+  $.ajax({
+    url: "/cgi-bin/login_exit.cgi",
+    method: "POST",
+    dataType: "text",
+    data: {
+      app: "exit",
+      wl_link: 0,
+    },
+  })
+    .done(function (data) {
+      if (data === "SUCCESS") {
+        // Logout successful
         window.location.href = "login.html";
+      }
+    })
+    .fail(function (xhr, status, error) {
+      // Even on error, redirect to login
+      window.location.href = "login.html";
     });
 }
 ```
@@ -234,6 +238,7 @@ function logout() {
 ### Session Validation
 
 All other CGI endpoints check for valid session:
+
 - Missing/invalid session returns `ERROR`
 - Client should redirect to `login.html` on auth errors
 
@@ -250,14 +255,14 @@ All other CGI endpoints check for valid session:
 
 ### Vulnerabilities
 
-| Issue | Severity | Description |
-|-------|----------|-------------|
-| Base64 Password Encoding | **HIGH** | Passwords are trivially decodable |
-| No HTTPS Requirement | **HIGH** | Credentials sent in plaintext over HTTP |
-| No CSRF Protection | **MEDIUM** | No CSRF tokens in requests |
-| No Rate Limiting | **MEDIUM** | Brute force attacks possible |
-| No Account Lockout | **MEDIUM** | No lockout after failed attempts |
-| Single Password Auth | **LOW** | No 2FA support |
+| Issue                    | Severity   | Description                             |
+| ------------------------ | ---------- | --------------------------------------- |
+| Base64 Password Encoding | **HIGH**   | Passwords are trivially decodable       |
+| No HTTPS Requirement     | **HIGH**   | Credentials sent in plaintext over HTTP |
+| No CSRF Protection       | **MEDIUM** | No CSRF tokens in requests              |
+| No Rate Limiting         | **MEDIUM** | Brute force attacks possible            |
+| No Account Lockout       | **MEDIUM** | No lockout after failed attempts        |
+| Single Password Auth     | **LOW**    | No 2FA support                          |
 
 ### Recommendations
 
@@ -325,17 +330,17 @@ All other CGI endpoints check for valid session:
 ```javascript
 // Line 25 - Login function
 request({
-    url: "/cgi-bin/login.cgi",
-    dataType: 'text',
-    data: {
-        password: Base64.encode(password)
-    }
-}).done(function(data){
-    if(data == "SUCCESS"){
-        window.location.href = "index.html";
-    } else {
-        show_message("Login failed");
-    }
+  url: "/cgi-bin/login.cgi",
+  dataType: "text",
+  data: {
+    password: Base64.encode(password),
+  },
+}).done(function (data) {
+  if (data == "SUCCESS") {
+    window.location.href = "index.html";
+  } else {
+    show_message("Login failed");
+  }
 });
 ```
 
@@ -344,13 +349,13 @@ request({
 ```javascript
 // Line 124 - Logout function
 request({
-    url: "/cgi-bin/login_exit.cgi",
-    dataType: 'text',
-    data: {
-        app: "exit",
-        wl_link: 0
-    }
-}).done(function(data){
-    window.location.href = "login.html";
+  url: "/cgi-bin/login_exit.cgi",
+  dataType: "text",
+  data: {
+    app: "exit",
+    wl_link: 0,
+  },
+}).done(function (data) {
+  window.location.href = "login.html";
 });
 ```

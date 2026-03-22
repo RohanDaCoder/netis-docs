@@ -4,12 +4,12 @@
 
 Four endpoints handle 4G/LTE modem operations:
 
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/cgi-bin/Lte_scanMode.cgi` | POST | Start network scan |
-| `/cgi-bin/cancelRoaming.cgi` | POST | Cancel roaming scan |
-| `/cgi-bin/Lte_operBind.cgi` | POST | Bind to operator |
-| `skk_get.cgi` (app=modem) | POST | Get modem status |
+| Endpoint                     | Method | Purpose             |
+| ---------------------------- | ------ | ------------------- |
+| `/cgi-bin/Lte_scanMode.cgi`  | POST   | Start network scan  |
+| `/cgi-bin/cancelRoaming.cgi` | POST   | Cancel roaming scan |
+| `/cgi-bin/Lte_operBind.cgi`  | POST   | Bind to operator    |
+| `skk_get.cgi` (app=modem)    | POST   | Get modem status    |
 
 **Source File:** `js/network_mode_4g.js`
 
@@ -35,23 +35,23 @@ Four endpoints handle 4G/LTE modem operations:
 
 ### Request Schema
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `scan_mode` | integer | Yes | Scan mode: `0` = all, `1` = 4G only, `2` = 3G only |
-| `wl_link` | integer | Yes | Wireless link, typically `0` |
+| Parameter   | Type    | Required | Description                                        |
+| ----------- | ------- | -------- | -------------------------------------------------- |
+| `scan_mode` | integer | Yes      | Scan mode: `0` = all, `1` = 4G only, `2` = 3G only |
+| `wl_link`   | integer | Yes      | Wireless link, typically `0`                       |
 
 ### Request Example
 
 ```javascript
 // Scan all networks
 $.ajax({
-    url: "/cgi-bin/Lte_scanMode.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        scan_mode: 0,
-        wl_link: 0
-    }
+  url: "/cgi-bin/Lte_scanMode.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    scan_mode: 0,
+    wl_link: 0,
+  },
 });
 ```
 
@@ -59,35 +59,35 @@ $.ajax({
 
 ### Response Schema
 
-| Response | Meaning |
-|----------|---------|
-| `SUCCESS` | Scan started |
-| `ERROR` | Scan failed |
-| `BUSY` | Already scanning |
+| Response  | Meaning          |
+| --------- | ---------------- |
+| `SUCCESS` | Scan started     |
+| `ERROR`   | Scan failed      |
+| `BUSY`    | Already scanning |
 
 ### Response Handling
 
 ```javascript
 function startNetworkScan() {
-    $.ajax({
-        url: "/cgi-bin/Lte_scanMode.cgi",
-        method: "POST",
-        dataType: "text",
-        data: {
-            scan_mode: 0,
-            wl_link: 0
-        }
-    }).done(function(data) {
-        if (data === "SUCCESS") {
-            show_message("Scanning for networks...");
-            // Poll for results
-            pollForScanResults();
-        } else if (data === "BUSY") {
-            show_message("Scan already in progress");
-        } else {
-            show_message("Scan failed");
-        }
-    });
+  $.ajax({
+    url: "/cgi-bin/Lte_scanMode.cgi",
+    method: "POST",
+    dataType: "text",
+    data: {
+      scan_mode: 0,
+      wl_link: 0,
+    },
+  }).done(function (data) {
+    if (data === "SUCCESS") {
+      show_message("Scanning for networks...");
+      // Poll for results
+      pollForScanResults();
+    } else if (data === "BUSY") {
+      show_message("Scan already in progress");
+    } else {
+      show_message("Scan failed");
+    }
+  });
 }
 ```
 
@@ -117,9 +117,9 @@ No parameters required.
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/cancelRoaming.cgi",
-    method: "POST",
-    dataType: "text"
+  url: "/cgi-bin/cancelRoaming.cgi",
+  method: "POST",
+  dataType: "text",
 });
 ```
 
@@ -127,27 +127,27 @@ $.ajax({
 
 ### Response Schema
 
-| Response | Meaning |
-|----------|---------|
+| Response  | Meaning        |
+| --------- | -------------- |
 | `SUCCESS` | Scan cancelled |
-| `ERROR` | Cancel failed |
+| `ERROR`   | Cancel failed  |
 
 ### Response Handling
 
 ```javascript
 function cancelNetworkScan() {
-    $.ajax({
-        url: "/cgi-bin/cancelRoaming.cgi",
-        method: "POST",
-        dataType: "text"
-    }).done(function(data) {
-        if (data === "SUCCESS") {
-            show_message("Scan cancelled");
-            hideLoading();
-        } else {
-            show_message("Failed to cancel scan");
-        }
-    });
+  $.ajax({
+    url: "/cgi-bin/cancelRoaming.cgi",
+    method: "POST",
+    dataType: "text",
+  }).done(function (data) {
+    if (data === "SUCCESS") {
+      show_message("Scan cancelled");
+      hideLoading();
+    } else {
+      show_message("Failed to cancel scan");
+    }
+  });
 }
 ```
 
@@ -171,53 +171,53 @@ function cancelNetworkScan() {
 
 ### Request Schema
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `usb3gplmn` | string | Yes | PLMN code (e.g., "46000" for China Mobile) |
-| `oper_mode` | integer | Yes | Mode: `0` = auto, `1` = manual |
-| `mode3g4gonly` | integer | Yes | Network preference |
-| `usb3gOperManual` | integer | Yes | Manual flag: `0` = auto, `1` = manual |
+| Parameter         | Type    | Required | Description                                |
+| ----------------- | ------- | -------- | ------------------------------------------ |
+| `usb3gplmn`       | string  | Yes      | PLMN code (e.g., "46000" for China Mobile) |
+| `oper_mode`       | integer | Yes      | Mode: `0` = auto, `1` = manual             |
+| `mode3g4gonly`    | integer | Yes      | Network preference                         |
+| `usb3gOperManual` | integer | Yes      | Manual flag: `0` = auto, `1` = manual      |
 
 ### PLMN Code Examples
 
-| PLMN | Operator | Country |
-|------|----------|---------|
-| `46000` | China Mobile | China |
-| `46001` | China Unicom | China |
-| `46003` | China Telecom | China |
-| `310410` | AT&T | USA |
-| `310260` | T-Mobile | USA |
-| `310004` | Verizon | USA |
-| `23415` | Vodafone | UK |
-| `20801` | Orange | France |
+| PLMN     | Operator      | Country |
+| -------- | ------------- | ------- |
+| `46000`  | China Mobile  | China   |
+| `46001`  | China Unicom  | China   |
+| `46003`  | China Telecom | China   |
+| `310410` | AT&T          | USA     |
+| `310260` | T-Mobile      | USA     |
+| `310004` | Verizon       | USA     |
+| `23415`  | Vodafone      | UK      |
+| `20801`  | Orange        | France  |
 
 ### Request Example
 
 ```javascript
 // Manual selection - Connect to China Mobile
 $.ajax({
-    url: "/cgi-bin/Lte_operBind.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        usb3gplmn: "46000",
-        oper_mode: 1,
-        mode3g4gonly: 2,  // 4G preferred
-        usb3gOperManual: 1
-    }
+  url: "/cgi-bin/Lte_operBind.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    usb3gplmn: "46000",
+    oper_mode: 1,
+    mode3g4gonly: 2, // 4G preferred
+    usb3gOperManual: 1,
+  },
 });
 
 // Auto selection
 $.ajax({
-    url: "/cgi-bin/Lte_operBind.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        usb3gplmn: "",
-        oper_mode: 0,
-        mode3g4gonly: 0,
-        usb3gOperManual: 0
-    }
+  url: "/cgi-bin/Lte_operBind.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    usb3gplmn: "",
+    oper_mode: 0,
+    mode3g4gonly: 0,
+    usb3gOperManual: 0,
+  },
 });
 ```
 
@@ -225,44 +225,44 @@ $.ajax({
 
 ### Response Schema
 
-| Response | Meaning |
-|----------|---------|
-| `SUCCESS` | Binding successful |
-| `ERROR` | Binding failed |
+| Response      | Meaning                  |
+| ------------- | ------------------------ |
+| `SUCCESS`     | Binding successful       |
+| `ERROR`       | Binding failed           |
 | `REGISTERING` | Registration in progress |
-| `REJECT` | Registration rejected |
+| `REJECT`      | Registration rejected    |
 
 ### Response Handling
 
 ```javascript
 function bindToOperator(plmn, mode) {
-    $.ajax({
-        url: "/cgi-bin/Lte_operBind.cgi",
-        method: "POST",
-        dataType: "text",
-        data: {
-            usb3gplmn: plmn,
-            oper_mode: mode,
-            mode3g4gonly: getNetworkPreference(),
-            usb3gOperManual: mode
-        }
-    }).done(function(data) {
-        switch(data) {
-            case "SUCCESS":
-                show_message("Connected to network");
-                refreshModemStatus();
-                break;
-            case "REGISTERING":
-                show_message("Registering to network...");
-                pollForRegistration();
-                break;
-            case "REJECT":
-                show_message("Network registration rejected");
-                break;
-            default:
-                show_message("Binding failed: " + data);
-        }
-    });
+  $.ajax({
+    url: "/cgi-bin/Lte_operBind.cgi",
+    method: "POST",
+    dataType: "text",
+    data: {
+      usb3gplmn: plmn,
+      oper_mode: mode,
+      mode3g4gonly: getNetworkPreference(),
+      usb3gOperManual: mode,
+    },
+  }).done(function (data) {
+    switch (data) {
+      case "SUCCESS":
+        show_message("Connected to network");
+        refreshModemStatus();
+        break;
+      case "REGISTERING":
+        show_message("Registering to network...");
+        pollForRegistration();
+        break;
+      case "REJECT":
+        show_message("Network registration rejected");
+        break;
+      default:
+        show_message("Binding failed: " + data);
+    }
+  });
 }
 ```
 
@@ -282,14 +282,14 @@ Modem status and configuration is retrieved via the standard `skk_get.cgi` endpo
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/skk_get.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        mode_name: "skk_get",
-        wl_link: "0",
-        app: "modem"
-    }
+  url: "/cgi-bin/skk_get.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    mode_name: "skk_get",
+    wl_link: "0",
+    app: "modem",
+  },
 });
 ```
 
@@ -316,22 +316,22 @@ sim_status=ready
 
 ### Response Fields
 
-| Field | Description |
-|-------|-------------|
-| `modem_status` | connected, disconnected, searching, sim_error |
-| `operator_name` | Current operator name |
-| `network_type` | LTE, 3G, 2G, 5G |
-| `signal_strength` | 0-100 percentage |
-| `rsrp` | Reference Signal Received Power (dBm) |
-| `rsrq` | Reference Signal Received Quality (dB) |
-| `sinr` | Signal to Interference plus Noise Ratio (dB) |
-| `imei` | Device IMEI |
-| `imsi` | SIM IMSI |
-| `iccid` | SIM ICCID |
-| `phone_number` | Phone number (if available) |
-| `roaming_status` | home, roaming |
-| `data_usage` | Bytes transferred |
-| `sim_status` | ready, missing, pin_required, puk_required |
+| Field             | Description                                   |
+| ----------------- | --------------------------------------------- |
+| `modem_status`    | connected, disconnected, searching, sim_error |
+| `operator_name`   | Current operator name                         |
+| `network_type`    | LTE, 3G, 2G, 5G                               |
+| `signal_strength` | 0-100 percentage                              |
+| `rsrp`            | Reference Signal Received Power (dBm)         |
+| `rsrq`            | Reference Signal Received Quality (dB)        |
+| `sinr`            | Signal to Interference plus Noise Ratio (dB)  |
+| `imei`            | Device IMEI                                   |
+| `imsi`            | SIM IMSI                                      |
+| `iccid`           | SIM ICCID                                     |
+| `phone_number`    | Phone number (if available)                   |
+| `roaming_status`  | home, roaming                                 |
+| `data_usage`      | Bytes transferred                             |
+| `sim_status`      | ready, missing, pin_required, puk_required    |
 
 ---
 
@@ -339,41 +339,41 @@ sim_status=ready
 
 ```javascript
 function parseModemStatus(data) {
-    var lines = data.trim().split('\n');
-    var status = {};
-    
-    lines.forEach(function(line) {
-        var parts = line.split('=');
-        if (parts.length === 2) {
-            status[parts[0]] = parts[1];
-        }
-    });
-    
-    return status;
+  var lines = data.trim().split("\n");
+  var status = {};
+
+  lines.forEach(function (line) {
+    var parts = line.split("=");
+    if (parts.length === 2) {
+      status[parts[0]] = parts[1];
+    }
+  });
+
+  return status;
 }
 
 function displayModemStatus(status) {
-    $('#operatorName').text(status.operator_name || 'Unknown');
-    $('#networkType').text(status.network_type || 'N/A');
-    $('#signalStrength').text(status.signal_strength + '%');
-    $('#rsrp').text(status.rsrp + ' dBm');
-    $('#rsrq').text(status.rsrq + ' dB');
-    $('#sinr').text(status.sinr + ' dB');
-    
-    // Update signal bars
-    updateSignalBars(parseInt(status.signal_strength) || 0);
-    
-    // Show/hide roaming indicator
-    if (status.roaming_status === 'roaming') {
-        $('#roamingIndicator').show();
-    } else {
-        $('#roamingIndicator').hide();
-    }
-    
-    // Check SIM status
-    if (status.sim_status !== 'ready') {
-        showSimError(status.sim_status);
-    }
+  $("#operatorName").text(status.operator_name || "Unknown");
+  $("#networkType").text(status.network_type || "N/A");
+  $("#signalStrength").text(status.signal_strength + "%");
+  $("#rsrp").text(status.rsrp + " dBm");
+  $("#rsrq").text(status.rsrq + " dB");
+  $("#sinr").text(status.sinr + " dB");
+
+  // Update signal bars
+  updateSignalBars(parseInt(status.signal_strength) || 0);
+
+  // Show/hide roaming indicator
+  if (status.roaming_status === "roaming") {
+    $("#roamingIndicator").show();
+  } else {
+    $("#roamingIndicator").hide();
+  }
+
+  // Check SIM status
+  if (status.sim_status !== "ready") {
+    showSimError(status.sim_status);
+  }
 }
 ```
 
@@ -393,21 +393,21 @@ Save modem network mode settings via `skk_set.cgi`.
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/skk_set.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        mode_name: "skk_set",
-        wl_link: "0",
-        app: "modem",
-        modem_set: "save",
-        network_mode: "0",      // 0=auto, 1=4G only, 2=3G only, 3=2G only
-        roaming_enabled: "1",   // 0=disabled, 1=enabled
-        apn: "cmnet",           // Access Point Name
-        auth_type: "0",         // 0=none, 1=PAP, 2=CHAP
-        username: "",           // APN username
-        password: ""            // APN password
-    }
+  url: "/cgi-bin/skk_set.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    mode_name: "skk_set",
+    wl_link: "0",
+    app: "modem",
+    modem_set: "save",
+    network_mode: "0", // 0=auto, 1=4G only, 2=3G only, 3=2G only
+    roaming_enabled: "1", // 0=disabled, 1=enabled
+    apn: "cmnet", // Access Point Name
+    auth_type: "0", // 0=none, 1=PAP, 2=CHAP
+    username: "", // APN username
+    password: "", // APN password
+  },
 });
 ```
 
@@ -415,13 +415,13 @@ $.ajax({
 
 ### Network Mode Values
 
-| Value | Mode |
-|-------|------|
-| `0` | Auto (4G/3G/2G) |
-| `1` | 4G/LTE only |
-| `2` | 3G only |
-| `3` | 2G only |
-| `4` | 4G/3G only |
+| Value | Mode            |
+| ----- | --------------- |
+| `0`   | Auto (4G/3G/2G) |
+| `1`   | 4G/LTE only     |
+| `2`   | 3G only         |
+| `3`   | 2G only         |
+| `4`   | 4G/3G only      |
 
 ---
 
@@ -477,43 +477,43 @@ $.ajax({
 
 ### RSRP (Reference Signal Received Power)
 
-| Value (dBm) | Quality |
-|-------------|---------|
-| > -80 | Excellent |
-| -80 to -90 | Good |
-| -90 to -100 | Fair |
-| -100 to -110 | Poor |
-| < -110 | Very Poor |
+| Value (dBm)  | Quality   |
+| ------------ | --------- |
+| > -80        | Excellent |
+| -80 to -90   | Good      |
+| -90 to -100  | Fair      |
+| -100 to -110 | Poor      |
+| < -110       | Very Poor |
 
 ### RSRQ (Reference Signal Received Quality)
 
-| Value (dB) | Quality |
-|------------|---------|
-| > -10 | Excellent |
-| -10 to -15 | Good |
-| -15 to -20 | Fair |
-| < -20 | Poor |
+| Value (dB) | Quality   |
+| ---------- | --------- |
+| > -10      | Excellent |
+| -10 to -15 | Good      |
+| -15 to -20 | Fair      |
+| < -20      | Poor      |
 
 ### SINR (Signal to Interference plus Noise Ratio)
 
-| Value (dB) | Quality |
-|------------|---------|
-| > 20 | Excellent |
-| 13 to 20 | Good |
-| 0 to 13 | Fair |
-| < 0 | Poor |
+| Value (dB) | Quality   |
+| ---------- | --------- |
+| > 20       | Excellent |
+| 13 to 20   | Good      |
+| 0 to 13    | Fair      |
+| < 0        | Poor      |
 
 ---
 
 ## Error Handling
 
-| Error | Cause | Resolution |
-|-------|-------|------------|
-| Scan timeout | No networks found | Check antenna, location |
-| Registration reject | SIM not authorized | Check SIM status, APN |
-| SIM error | SIM not detected | Reseat SIM card |
-| PUK required | SIM locked | Enter PUK code |
-| No service | Out of coverage | Move to better location |
+| Error               | Cause              | Resolution              |
+| ------------------- | ------------------ | ----------------------- |
+| Scan timeout        | No networks found  | Check antenna, location |
+| Registration reject | SIM not authorized | Check SIM status, APN   |
+| SIM error           | SIM not detected   | Reseat SIM card         |
+| PUK required        | SIM locked         | Enter PUK code          |
+| No service          | Out of coverage    | Move to better location |
 
 ---
 
@@ -524,42 +524,42 @@ $.ajax({
 ```javascript
 // Line 121 - Start scan
 function startScan() {
-    request({
-        url: "/cgi-bin/Lte_scanMode.cgi",
-        dataType: 'text',
-        data: {
-            scan_mode: scanMode,
-            wl_link: 0
-        }
-    }).done(function(data){
-        handleScanResponse(data);
-    });
+  request({
+    url: "/cgi-bin/Lte_scanMode.cgi",
+    dataType: "text",
+    data: {
+      scan_mode: scanMode,
+      wl_link: 0,
+    },
+  }).done(function (data) {
+    handleScanResponse(data);
+  });
 }
 
 // Line 137 - Cancel scan
 function cancelScan() {
-    request({
-        url: "/cgi-bin/cancelRoaming.cgi",
-        dataType: 'text'
-    }).done(function(data){
-        handleCancelResponse(data);
-    });
+  request({
+    url: "/cgi-bin/cancelRoaming.cgi",
+    dataType: "text",
+  }).done(function (data) {
+    handleCancelResponse(data);
+  });
 }
 
 // Line 153 - Bind to operator
 function bindOperator(plmn, mode) {
-    request({
-        url: "/cgi-bin/Lte_operBind.cgi",
-        dataType: 'text',
-        data: {
-            usb3gplmn: plmn,
-            oper_mode: mode,
-            mode3g4gonly: networkMode,
-            usb3gOperManual: mode
-        }
-    }).done(function(data){
-        handleBindResponse(data);
-    });
+  request({
+    url: "/cgi-bin/Lte_operBind.cgi",
+    dataType: "text",
+    data: {
+      usb3gplmn: plmn,
+      oper_mode: mode,
+      mode3g4gonly: networkMode,
+      usb3gOperManual: mode,
+    },
+  }).done(function (data) {
+    handleBindResponse(data);
+  });
 }
 ```
 
@@ -568,34 +568,34 @@ function bindOperator(plmn, mode) {
 ```javascript
 // Line 31 - Get modem status
 function getModemStatus() {
-    request({
-        url: "/cgi-bin/skk_get.cgi",
-        dataType: 'text',
-        data: {
-            mode_name: "skk_get",
-            wl_link: "0",
-            app: "modem"
-        }
-    }).done(function(data){
-        parseModemData(data);
-    });
+  request({
+    url: "/cgi-bin/skk_get.cgi",
+    dataType: "text",
+    data: {
+      mode_name: "skk_get",
+      wl_link: "0",
+      app: "modem",
+    },
+  }).done(function (data) {
+    parseModemData(data);
+  });
 }
 
 // Line 192 - Save modem settings
 function saveModemSettings() {
-    request({
-        url: "/cgi-bin/skk_set.cgi",
-        dataType: 'text',
-        data: {
-            mode_name: "skk_set",
-            wl_link: "0",
-            app: "modem",
-            modem_set: "save",
-            // ... settings
-        }
-    }).done(function(data){
-        handleSaveResponse(data);
-    });
+  request({
+    url: "/cgi-bin/skk_set.cgi",
+    dataType: "text",
+    data: {
+      mode_name: "skk_set",
+      wl_link: "0",
+      app: "modem",
+      modem_set: "save",
+      // ... settings
+    },
+  }).done(function (data) {
+    handleSaveResponse(data);
+  });
 }
 ```
 

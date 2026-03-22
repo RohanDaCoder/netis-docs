@@ -18,39 +18,39 @@
 
 ### Required Parameters
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `mode_name` | string | Yes | Must be `"skk_get"` |
-| `wl_link` | string | Yes | Wireless link index, typically `"0"` |
-| `app` | string | No | Module name to query (see table below) |
+| Parameter   | Type   | Required | Description                            |
+| ----------- | ------ | -------- | -------------------------------------- |
+| `mode_name` | string | Yes      | Must be `"skk_get"`                    |
+| `wl_link`   | string | Yes      | Wireless link index, typically `"0"`   |
+| `app`       | string | No       | Module name to query (see table below) |
 
 ### Common `app` Parameter Values
 
-| App Value | Module | Description |
-|-----------|--------|-------------|
-| `routerState` | System | Router status, connection info, online hosts |
-| `routerInfo` | System | Detailed router information |
-| `wlan` | Wireless | WLAN configuration |
-| `wan_lan` | Network | WAN/LAN configuration |
-| `igmp` | Network | IGMP proxy/snoop settings |
-| `ddns` | Network | DDNS settings and status |
-| `vpn` | Network | VPN passthrough settings |
-| `qos` | QoS | QoS configuration |
-| `filter` | Security | IP/MAC/URL filter rules |
-| `dhcpInfo` | Network | DHCP reservation list |
-| `ovpn` | VPN | OpenVPN configuration |
-| `tr069` | Management | TR-069 CWMP settings |
-| `upgrade` | System | Firmware version info |
-| `time` | System | Time/NTP settings |
-| `diagnostic` | Tools | Diagnostic tool results |
-| `sys_log` | System | System/dial-up logs |
-| `iptv` | Network | IPTV/VLAN settings |
-| `portMapping` | Network | Port forwarding rules |
-| `remoteACL` | Security | Remote access control list |
-| `mode` | Wireless | WLAN mode configuration |
-| `rebootSchedule` | System | Reboot schedule list |
-| `pingWatchdog` | System | Ping watchdog settings |
-| `QRcode` | Mobile | QR code binding info |
+| App Value        | Module     | Description                                  |
+| ---------------- | ---------- | -------------------------------------------- |
+| `routerState`    | System     | Router status, connection info, online hosts |
+| `routerInfo`     | System     | Detailed router information                  |
+| `wlan`           | Wireless   | WLAN configuration                           |
+| `wan_lan`        | Network    | WAN/LAN configuration                        |
+| `igmp`           | Network    | IGMP proxy/snoop settings                    |
+| `ddns`           | Network    | DDNS settings and status                     |
+| `vpn`            | Network    | VPN passthrough settings                     |
+| `qos`            | QoS        | QoS configuration                            |
+| `filter`         | Security   | IP/MAC/URL filter rules                      |
+| `dhcpInfo`       | Network    | DHCP reservation list                        |
+| `ovpn`           | VPN        | OpenVPN configuration                        |
+| `tr069`          | Management | TR-069 CWMP settings                         |
+| `upgrade`        | System     | Firmware version info                        |
+| `time`           | System     | Time/NTP settings                            |
+| `diagnostic`     | Tools      | Diagnostic tool results                      |
+| `sys_log`        | System     | System/dial-up logs                          |
+| `iptv`           | Network    | IPTV/VLAN settings                           |
+| `portMapping`    | Network    | Port forwarding rules                        |
+| `remoteACL`      | Security   | Remote access control list                   |
+| `mode`           | Wireless   | WLAN mode configuration                      |
+| `rebootSchedule` | System     | Reboot schedule list                         |
+| `pingWatchdog`   | System     | Ping watchdog settings                       |
+| `QRcode`         | Mobile     | QR code binding info                         |
 
 ---
 
@@ -60,14 +60,14 @@
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/skk_get.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        mode_name: "skk_get",
-        wl_link: "0",
-        app: "routerState"
-    }
+  url: "/cgi-bin/skk_get.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    mode_name: "skk_get",
+    wl_link: "0",
+    app: "routerState",
+  },
 });
 ```
 
@@ -75,14 +75,14 @@ $.ajax({
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/skk_get.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        mode_name: "skk_get",
-        wl_link: "0",
-        app: "wlan"
-    }
+  url: "/cgi-bin/skk_get.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    mode_name: "skk_get",
+    wl_link: "0",
+    app: "wlan",
+  },
 });
 ```
 
@@ -90,14 +90,14 @@ $.ajax({
 
 ```javascript
 $.ajax({
-    url: "/cgi-bin/skk_get.cgi",
-    method: "POST",
-    dataType: "text",
-    data: {
-        mode_name: "skk_get",
-        wl_link: "0",
-        app: "ovpn"
-    }
+  url: "/cgi-bin/skk_get.cgi",
+  method: "POST",
+  dataType: "text",
+  data: {
+    mode_name: "skk_get",
+    wl_link: "0",
+    app: "ovpn",
+  },
 });
 ```
 
@@ -118,19 +118,19 @@ list=item1;item2;item3
 
 ### Common Response Keys
 
-| Key | Description |
-|-----|-------------|
-| `SUCCESS` | Request completed successfully |
-| `ERROR` | Request failed |
-| `LOCK` | System busy |
-| `hostname` | Router hostname |
-| `wan_ip` | WAN IP address |
-| `lan_ip` | LAN IP address |
-| `uptime` | System uptime |
-| `firmware_version` | Current firmware version |
-| `ssid` | Wireless SSID |
-| `channel` | Wireless channel |
-| `encryption` | Security mode |
+| Key                | Description                    |
+| ------------------ | ------------------------------ |
+| `SUCCESS`          | Request completed successfully |
+| `ERROR`            | Request failed                 |
+| `LOCK`             | System busy                    |
+| `hostname`         | Router hostname                |
+| `wan_ip`           | WAN IP address                 |
+| `lan_ip`           | LAN IP address                 |
+| `uptime`           | System uptime                  |
+| `firmware_version` | Current firmware version       |
+| `ssid`             | Wireless SSID                  |
+| `channel`          | Wireless channel               |
+| `encryption`       | Security mode                  |
 
 ### List Format
 
@@ -178,23 +178,23 @@ guest_enable=0
 
 ## Usage in JavaScript Files
 
-| File | Line | App Parameter | Purpose |
-|------|------|---------------|---------|
-| `index.js` | 29 | `routerState` | Get router status |
-| `router_info.js` | 16 | `routerInfo` | Get router details |
-| `wlan_setup.js` | 19 | `wlan` | Get WLAN config |
-| `lan_setup.js` | 33 | `wan_lan` | Get LAN/DHCP settings |
-| `wan_setup.js` | 16 | `wan_lan` | Get WAN config |
-| `network_4g.js` | 31 | - | Get 4G settings |
-| `ddns.js` | 18 | `ddns` | Get DDNS config |
-| `openvpn_client.js` | 17 | `ovpn` | Get OpenVPN config |
-| `access_control.js` | 17 | `filter` | Get filter rules |
-| `ip_mac_binding.js` | 17 | `dhcpInfo` | Get DHCP reservations |
-| `host_list.js` | 17 | `routerState` | Get connected hosts |
-| `dial_up_log.js` | 47 | `sys_log` | Get system logs |
-| `upgrade.js` | 18 | `upgrade` | Get firmware info |
-| `time_setting.js` | 19 | `time` | Get time settings |
-| `diagnose.js` | 16 | `diagnostic` | Get diagnostics |
+| File                | Line | App Parameter | Purpose               |
+| ------------------- | ---- | ------------- | --------------------- |
+| `index.js`          | 29   | `routerState` | Get router status     |
+| `router_info.js`    | 16   | `routerInfo`  | Get router details    |
+| `wlan_setup.js`     | 19   | `wlan`        | Get WLAN config       |
+| `lan_setup.js`      | 33   | `wan_lan`     | Get LAN/DHCP settings |
+| `wan_setup.js`      | 16   | `wan_lan`     | Get WAN config        |
+| `network_4g.js`     | 31   | -             | Get 4G settings       |
+| `ddns.js`           | 18   | `ddns`        | Get DDNS config       |
+| `openvpn_client.js` | 17   | `ovpn`        | Get OpenVPN config    |
+| `access_control.js` | 17   | `filter`      | Get filter rules      |
+| `ip_mac_binding.js` | 17   | `dhcpInfo`    | Get DHCP reservations |
+| `host_list.js`      | 17   | `routerState` | Get connected hosts   |
+| `dial_up_log.js`    | 47   | `sys_log`     | Get system logs       |
+| `upgrade.js`        | 18   | `upgrade`     | Get firmware info     |
+| `time_setting.js`   | 19   | `time`        | Get time settings     |
+| `diagnose.js`       | 16   | `diagnostic`  | Get diagnostics       |
 
 ---
 
@@ -202,31 +202,33 @@ guest_enable=0
 
 ```javascript
 function getRouterState() {
-    $.ajax({
-        url: "/cgi-bin/skk_get.cgi",
-        method: "POST",
-        dataType: "text",
-        data: {
-            mode_name: "skk_get",
-            wl_link: "0",
-            app: "routerState"
-        }
-    }).done(function(data) {
-        if (data.indexOf("SUCCESS") !== -1 || data.indexOf("ERROR") === -1) {
-            // Parse key=value pairs
-            var lines = data.split("\n");
-            var result = {};
-            lines.forEach(function(line) {
-                var parts = line.split("=");
-                if (parts.length === 2) {
-                    result[parts[0]] = parts[1];
-                }
-            });
-            // Use result object
-            console.log(result.wan_ip);
-        }
-    }).fail(function(xhr, status, error) {
-        console.error("Request failed:", error);
+  $.ajax({
+    url: "/cgi-bin/skk_get.cgi",
+    method: "POST",
+    dataType: "text",
+    data: {
+      mode_name: "skk_get",
+      wl_link: "0",
+      app: "routerState",
+    },
+  })
+    .done(function (data) {
+      if (data.indexOf("SUCCESS") !== -1 || data.indexOf("ERROR") === -1) {
+        // Parse key=value pairs
+        var lines = data.split("\n");
+        var result = {};
+        lines.forEach(function (line) {
+          var parts = line.split("=");
+          if (parts.length === 2) {
+            result[parts[0]] = parts[1];
+          }
+        });
+        // Use result object
+        console.log(result.wan_ip);
+      }
+    })
+    .fail(function (xhr, status, error) {
+      console.error("Request failed:", error);
     });
 }
 ```
@@ -235,12 +237,12 @@ function getRouterState() {
 
 ## Error Handling
 
-| Condition | Response | Recommended Action |
-|-----------|----------|-------------------|
-| Not authenticated | Empty or ERROR | Redirect to login |
-| Invalid app parameter | ERROR | Check app parameter value |
-| System busy | LOCK | Retry after delay |
-| Invalid wl_link | ERROR | Use "0" for single radio |
+| Condition             | Response       | Recommended Action        |
+| --------------------- | -------------- | ------------------------- |
+| Not authenticated     | Empty or ERROR | Redirect to login         |
+| Invalid app parameter | ERROR          | Check app parameter value |
+| System busy           | LOCK           | Retry after delay         |
+| Invalid wl_link       | ERROR          | Use "0" for single radio  |
 
 ---
 
